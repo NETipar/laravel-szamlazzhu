@@ -2,6 +2,4 @@
 
 namespace Netipar\Szamlazz;
 
-class Szamlazz
-{
-}
+class Szamlazz {}

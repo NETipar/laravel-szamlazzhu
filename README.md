@@ -5,7 +5,15 @@
 [![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/netipar/laravel-szamlazzhu/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/netipar/laravel-szamlazzhu/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/netipar/laravel-szamlazzhu.svg?style=flat-square)](https://packagist.org/packages/netipar/laravel-szamlazzhu)
 
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+> **Note:** this package currently contains only the service provider, the facade and the configuration.
+> It does not implement any Számlázz.hu API call yet.
+
+## Requirements
+
+| Package | Supported versions |
+|---------|--------------------|
+| PHP     | 8.3 or newer       |
+| Laravel | 12, 13             |
 
 ## Support us
 
@@ -24,27 +32,36 @@ composer require netipar/laravel-szamlazzhu
 You can publish the config file with:
 
 ```bash
-php artisan vendor:publish --tag="laravel-szamlazzhu-config"
+php artisan vendor:publish --tag="szamlazzhu-config"
 ```
 
 This is the contents of the published config file:
 
 ```php
 return [
+    'agent_key' => env('SZAMLAZZHU_AGENT_KEY'),
+    'username' => env('SZAMLAZZHU_USERNAME'),
+    'password' => env('SZAMLAZZHU_PASSWORD'),
+
+    'url' => 'https://www.szamlazz.hu/szamla/',
 ];
 ```
 
 ## Usage
 
-```php
-$szamlazz = new Netipar\Szamlazz();
-echo $szamlazz->echoPhrase('Hello, Netipar!');
+Set the credentials in your `.env` file:
+
+```dotenv
+SZAMLAZZHU_AGENT_KEY=
 ```
+
+The facade resolves the `Netipar\Szamlazz\Szamlazz` class from the container. The class has no public methods yet.
 
 ## Testing
 
 ```bash
 composer test
+composer analyse
 ```
 
 ## Changelog
